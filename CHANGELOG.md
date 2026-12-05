@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.9.6 - 2026-12-05
+
+### Fixed
+
+- Parse the undocumented `api-request-route` entry from Claude Code 2.1.337, instead of showing it as a parse error. `claude -p` writes it once per API request. The conversation view keeps it hidden.
+
 ## v0.9.5 - 2026-11-25
 
 ### Fixed
