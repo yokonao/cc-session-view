@@ -1047,6 +1047,15 @@ export const ApiRequestBlobEntrySchema = z.object({
 	agentId: z.string().optional(),
 });
 
+// Undocumented (Claude Code 2.1.337), written once per API request by
+// `claude -p`.
+export const ApiRequestRouteEntrySchema = z.object({
+	type: z.literal("api-request-route"),
+	provider: z.string(),
+	credential: z.string(),
+	sessionId: z.string().optional(),
+});
+
 export const BridgeSessionEntrySchema = z.object({
 	type: z.literal("bridge-session"),
 	bridgeSessionId: z.string(),
@@ -1098,6 +1107,7 @@ export const SessionEntrySchema = z.discriminatedUnion("type", [
 	ApiRequestEntrySchema,
 	ApiRequestShapeEntrySchema,
 	ApiRequestBlobEntrySchema,
+	ApiRequestRouteEntrySchema,
 	BridgeSessionEntrySchema,
 	ForkContextRefEntrySchema,
 ]);

@@ -143,6 +143,12 @@ const lines = [
 		hash: "b1",
 		message: { role: "user", content: [] },
 	}),
+	JSON.stringify({
+		type: "api-request-route",
+		provider: "anthropic",
+		credential: "login",
+		sessionId: "s",
+	}),
 	// older shapes seen in the wild
 	att({
 		type: "queued_command",
