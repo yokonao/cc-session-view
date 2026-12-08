@@ -72,6 +72,12 @@ const lines = [
 		availableCommandCount: 45,
 	}),
 	att({ type: "budget_usd", used: 0, total: 0.0001, remaining: 0.0001 }),
+	// `claude -p --json-schema` result
+	att({
+		type: "structured_output",
+		data: { color: "blue", sizes: [1, 2] },
+		toolUseID: "toolu_1",
+	}),
 	att({
 		type: "deferred_tools_record",
 		entries: [],
