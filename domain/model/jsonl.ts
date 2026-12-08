@@ -586,6 +586,13 @@ const BudgetUsdAttachmentSchema = z.object({
 	remaining: z.number(),
 });
 
+// `claude -p --json-schema` result (seen in Claude Code 2.1.337).
+const StructuredOutputAttachmentSchema = z.object({
+	type: z.literal("structured_output"),
+	data: z.unknown(),
+	toolUseID: z.string(),
+});
+
 const AttachmentPayloadSchema = z.discriminatedUnion("type", [
 	HookSuccessAttachmentSchema,
 	SkillListingAttachmentSchema,
@@ -636,6 +643,7 @@ const AttachmentPayloadSchema = z.discriminatedUnion("type", [
 	ReplMcpServersAttachmentSchema,
 	UnknownCommandFallbackAttachmentSchema,
 	BudgetUsdAttachmentSchema,
+	StructuredOutputAttachmentSchema,
 ]);
 
 export const AttachmentEntrySchema = BaseEntrySchema.extend({

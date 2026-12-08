@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.9.7 - 2026-12-08
+
+### Fixed
+
+- Parse the undocumented `structured_output` attachment, seen in Claude Code 2.1.337, instead of showing it as a parse error. `claude -p --json-schema` writes it with the structured result. The conversation view keeps it hidden.
+
 ## v0.9.6 - 2026-12-05
 
 ### Fixed
