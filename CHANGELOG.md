@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.9.8 - 2026-12-19
+
+### Fixed
+
+- Parse the undocumented `call-started` entry from Claude Code 2.1.353, instead of showing it as a parse error. Claude Code writes it when a tool call starts. The conversation view keeps it hidden.
+
 ## v0.9.7 - 2026-12-08
 
 ### Fixed

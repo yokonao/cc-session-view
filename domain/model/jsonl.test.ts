@@ -301,6 +301,16 @@ const lines = [
 		sessionId: "s",
 		codes: [9],
 	}),
+	JSON.stringify({
+		type: "call-started",
+		sessionId: "s",
+		timestamp: "2026-12-19T00:00:00.000Z",
+		toolUseId: "toolu_1",
+		name: "Skill",
+		input: { skill: "example" },
+		promptUuid: "p",
+		lastRowUuid: "r",
+	}),
 ];
 
 test("previously-drifting entry shapes parse without errors", () => {
