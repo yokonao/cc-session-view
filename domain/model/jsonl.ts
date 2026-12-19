@@ -1064,6 +1064,19 @@ export const ApiRequestRouteEntrySchema = z.object({
 	sessionId: z.string().optional(),
 });
 
+// Undocumented (Claude Code 2.1.353), written when a tool call starts. `input`
+// is the tool's own input, so it stays opaque.
+export const CallStartedEntrySchema = z.object({
+	type: z.literal("call-started"),
+	sessionId: z.string().optional(),
+	timestamp: z.string(),
+	toolUseId: z.string(),
+	name: z.string(),
+	input: z.unknown(),
+	promptUuid: z.string(),
+	lastRowUuid: z.string(),
+});
+
 export const BridgeSessionEntrySchema = z.object({
 	type: z.literal("bridge-session"),
 	bridgeSessionId: z.string(),
@@ -1116,6 +1129,7 @@ export const SessionEntrySchema = z.discriminatedUnion("type", [
 	ApiRequestShapeEntrySchema,
 	ApiRequestBlobEntrySchema,
 	ApiRequestRouteEntrySchema,
+	CallStartedEntrySchema,
 	BridgeSessionEntrySchema,
 	ForkContextRefEntrySchema,
 ]);
