@@ -593,6 +593,15 @@ const StructuredOutputAttachmentSchema = z.object({
 	toolUseID: z.string(),
 });
 
+// Undocumented (Claude Code 2.1.353). The flags present vary by reminder.
+const CriticalSystemReminderAttachmentSchema = z.object({
+	type: z.literal("critical_system_reminder"),
+	content: z.string(),
+	finishedAgents: z.boolean().optional(),
+	onlyAsSystemMessage: z.boolean().optional(),
+	slowTurn: z.boolean().optional(),
+});
+
 const AttachmentPayloadSchema = z.discriminatedUnion("type", [
 	HookSuccessAttachmentSchema,
 	SkillListingAttachmentSchema,
@@ -644,6 +653,7 @@ const AttachmentPayloadSchema = z.discriminatedUnion("type", [
 	UnknownCommandFallbackAttachmentSchema,
 	BudgetUsdAttachmentSchema,
 	StructuredOutputAttachmentSchema,
+	CriticalSystemReminderAttachmentSchema,
 ]);
 
 export const AttachmentEntrySchema = BaseEntrySchema.extend({
