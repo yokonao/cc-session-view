@@ -78,6 +78,14 @@ const lines = [
 		data: { color: "blue", sizes: [1, 2] },
 		toolUseID: "toolu_1",
 	}),
+	// Claude Code 2.1.353 and 2.1.355
+	att({ type: "critical_system_reminder", content: "x", finishedAgents: true }),
+	att({
+		type: "critical_system_reminder",
+		content: "x",
+		onlyAsSystemMessage: true,
+		slowTurn: true,
+	}),
 	att({
 		type: "deferred_tools_record",
 		entries: [],

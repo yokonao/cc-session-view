@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.9.9 - 2026-12-22
+
+### Fixed
+
+- Parse the undocumented `critical_system_reminder` attachment, seen in Claude Code 2.1.353 and 2.1.355, instead of showing it as a parse error. Claude Code writes it when background tasks finish and when a command is slow. The conversation view keeps it hidden.
+
 ## v0.9.8 - 2026-12-19
 
 ### Fixed
