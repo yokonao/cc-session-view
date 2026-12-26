@@ -18,7 +18,6 @@
 		"rules": {
 			"preset": "recommended",
 			"nursery": {
-				"noArrayForEach": "error",
 				"noAsyncPromiseFinally": "error",
 				"noConfusingArraySplice": "error",
 				"noDuplicateTypeConstituents": "error",
@@ -38,7 +37,8 @@
 				"useGlobalRegexInReplaceAll": "error",
 				"useValidCharacterComparison": "error",
 				"useValidNamespaceImports": "error"
-			}
+			},
+			"complexity": { "noForEach": "error" }
 		}
 	},
 	"overrides": [
